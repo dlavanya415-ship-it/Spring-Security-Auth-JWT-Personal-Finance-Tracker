@@ -1,0 +1,6 @@
+{
+  "name": "LedgerGuard JWT — Level 28 Spring Security",
+  "description": "Production-ready Java 21 Spring Boot & Spring Security stateless JWT project for a Personal Finance Tracker with 80,000-record deterministic ledger benchmarks, RBAC middleware lab, and full source explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

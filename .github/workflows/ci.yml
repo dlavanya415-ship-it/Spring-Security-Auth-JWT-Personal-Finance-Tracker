@@ -1,0 +1,46 @@
+name: CI — Spring Security JWT & 80k Ledger
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-java-21:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Eclipse Temurin JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Verify Maven toolchain
+        run: java -version && mvn -version
+
+      - name: Run unit, MockMvc RBAC, and 80,000-record timing budget tests
+        env:
+          APP_SECURITY_JWT_EPHEMERAL_FALLBACK: "true"
+          APP_SECURITY_JWT_DEMO_TOKEN_ENDPOINT_ENABLED: "true"
+        run: mvn -B -ntp test
+
+      - name: Package Spring Boot artifact
+        run: mvn -B -ntp -DskipTests package
+
+      - name: Upload Surefire test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore

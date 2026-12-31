@@ -1,0 +1,38 @@
+# Node / Vite / Express runtime
+node_modules/
+build/
+dist/
+coverage/
+server.js
+
+# Java / Maven / Spring Boot build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+replay_pid*
+
+# Environment & local secrets (never commit keys or credentials)
+.env*
+!.env.example
+config/application-local.properties
+*.pem
+*.key
+*.p12
+*.jks
+
+# Logs, OS & IDE files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
